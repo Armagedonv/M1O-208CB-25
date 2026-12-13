@@ -46,7 +46,7 @@ plt.scatter(x_train[:, 0], x_train[:, 1], c = model.labels_, cmap = 'viridis', a
 plt.scatter(x_test[:, 0], x_test[:, 1], c = test_labels, cmap = 'viridis', marker = '^', s = 60, edgecolor = 'black', label = 'Тестовая выборка')
 plt.scatter(centers[:, 0], centers[:, 1], c = 'blue', s = 100, marker = 'o', label = 'Центры кластеров')
 
-plt.title('Результат кластеризации (K = 3)')
+plt.title('Результат кластеризации (K = 4)')
 plt.xlabel('Признак 0')
 plt.ylabel('Признак 1')
 plt.legend()
