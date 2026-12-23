@@ -53,3 +53,20 @@ plt.legend()
 plt.grid(True)
 plt.savefig('Результат кластеризации KMeans' + '.png', dpi=300)
 plt.show()
+
+# проверка оптимального значения числа кластеров
+err_split = []
+
+for k in range(1, 8):
+    model_2 = KMeans(n_clusters = k, random_state = 42, n_init = 'auto')  # обучаем новую модель, каждый раз меняя число кластеров 1 - 7
+    model_2.fit(x)
+    err_split.append(model_2.inertia_)  # из каждой модели записываем ошибку разбиения
+
+plt.figure(figsize = (10, 5))
+plt.plot(range(1, 8), err_split, marker='o', color='blue')
+plt.title('Ошибка разбиения')
+plt.xlabel('Количество кластеров')
+plt.ylabel('Сумма квадратов расстояний')
+plt.grid(True)
+plt.savefig('Ошибка разбиения' + '.png', dpi = 300)
+plt.show()
